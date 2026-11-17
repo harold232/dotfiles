@@ -1,0 +1,106 @@
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$java\
+$kotlin\
+$php\
+$docker_context\
+$cmd_duration\
+$character"""
+add_newline = false
+palette = 'pastel_calm'
+
+# --- Usuario / Host (solo por SSH, muy discreto) ---
+[username]
+style_user = 'fg:muted'
+style_root = 'fg:pink'
+format = '[$user]($style)@'
+show_always = false
+
+[hostname]
+ssh_only = true
+style = 'fg:muted'
+format = '[$hostname]($style) '
+
+# --- Ruta (solo carpeta actual, limpia) ---
+[directory]
+style = 'fg:blue'
+format = '[$path ]($style)'
+truncation_length = 2
+truncation_symbol = '…/'
+truncate_to_repo = true
+[directory.substitutions]
+'Documents' = 'docs'
+'Downloads' = 'dl'
+'Music' = 'music'
+'Pictures' = 'pics'
+
+# --- Git (sin la palabra "on", solo rama y estado sutil) ---
+[git_branch]
+style = 'fg:purple'
+symbol = ' '
+format = '[$symbol$branch ]($style)'
+
+[git_status]
+style = 'fg:pink'
+format = '([$all_status]($style) )'
+
+# --- Lenguajes (solo ícono + versión corta, sin paréntesis extra) ---
+[python]
+style = 'fg:yellow'
+symbol = ' '
+format = '[$symbol$version ]($style)'
+
+[nodejs]
+style = 'fg:mint'
+symbol = ' '
+format = '[$symbol$version ]($style)'
+
+[java]
+style = 'fg:pink'
+symbol = ' '
+format = '[$symbol$version ]($style)'
+
+[kotlin]
+style = 'fg:purple'
+symbol = ' '
+format = '[$symbol$version ]($style)'
+
+[php]
+style = 'fg:blue'
+symbol = ' '
+format = '[$symbol$version ]($style)'
+
+# --- Docker (solo el ícono cuando hay Dockerfile/compose) ---
+[docker_context]
+symbol = ' '
+style = 'fg:cyan'
+format = '[$symbol]($style)'
+detect_files = ['docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
+detect_extensions = ['Dockerfile']
+
+# --- Tiempo (solo si tarda más de 2 segundos) ---
+[cmd_duration]
+min_time = 1000
+style = 'fg:muted'
+format = '[$duration ]($style)'
+
+# --- Flecha ---
+[character]
+success_symbol = '[→](fg:mint)'
+error_symbol = '[→](fg:pink)'
+
+# --- Paleta pastel suave (baja saturación / estilo zen) ---
+[palettes.pastel_calm]
+pink = '#f2b8c6'
+mint = '#b8e0d2'
+yellow = '#ead6a8'
+blue = '#b6d0e2'
+purple = '#cbb8e6'
+cyan = '#a8d5e5'
+muted = '#7b7891'
