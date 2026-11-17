@@ -1,0 +1,47 @@
+# --- Estética y Colores (Dark Minimalist & Pastel Calm) ---
+background = #13151a
+background-opacity = 0.94
+background-blur = 20
+foreground = #dcdbe6
+selection-background = #2c3040
+selection-foreground = #dcdbe6
+cursor-color = #b8e0d2
+cursor-text = #13151a
+
+
+# Colores base (sincronizados con Starship y zsh-syntax-highlighting)
+palette = 0=#454454
+palette = 1=#f2b8c6
+palette = 2=#b8e0d2
+palette = 3=#ead6a8
+palette = 4=#b6d0e2
+palette = 5=#cbb8e6
+palette = 6=#a8d5e5
+palette = 7=#dcdbe6
+
+# Colores brillantes (palette 8 atenúa las sugerencias de Zsh)
+palette = 8=#5c5a6e
+palette = 9=#f7cad4
+palette = 10=#c9eadf
+palette = 11=#f2e2bc
+palette = 12=#c7dceb
+palette = 13=#d8c9ee
+palette = 14=#bce0ed
+palette = 15=#ffffff
+
+bold-is-bright = false
+
+# --- Interfaz de Usuario (Minimalista) ---
+window-theme = dark
+font-family = "JetBrainsMono Nerd Font"
+font-size = 11
+window-padding-x = 24
+window-padding-y = 13
+mouse-hide-while-typing = true
+
+# --- Shell y Rendimiento ---
+gtk-single-instance = true
+command = /bin/zsh
+
+# --- Shader Espacial Sutil ---
+custom-shader = shaders/astra-space.glsl
