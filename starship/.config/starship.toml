@@ -4,103 +4,123 @@ $hostname\
 $directory\
 $git_branch\
 $git_status\
+$fill\
 $python\
 $nodejs\
 $java\
 $kotlin\
 $php\
+$package\
+$aws\
 $docker_context\
+$jobs\
 $cmd_duration\
+$line_break\
 $character"""
-add_newline = false
-palette = 'pastel_calm'
+add_newline = true
+palette = 'pastel'
 
-# --- Usuario / Host (solo por SSH, muy discreto) ---
+# --- Usuario / Host (solo aparece por SSH) ---
 [username]
-style_user = 'fg:muted'
-style_root = 'fg:pink'
+style_user = 'fg:cyan bold'
+style_root = 'fg:pink bold'
 format = '[$user]($style)@'
 show_always = false
 
 [hostname]
 ssh_only = true
-style = 'fg:muted'
+style = 'fg:cyan bold'
 format = '[$hostname]($style) '
 
-# --- Ruta (solo carpeta actual, limpia) ---
+# --- Ruta ---
 [directory]
-style = 'fg:blue'
+style = 'bold fg:lightblue'
 format = '[$path ]($style)'
-truncation_length = 2
+truncation_length = 3
 truncation_symbol = '…/'
-truncate_to_repo = true
+truncate_to_repo = false
 [directory.substitutions]
-'Documents' = 'docs'
-'Downloads' = 'dl'
-'Music' = 'music'
-'Pictures' = 'pics'
+'Documents' = '󰈙'
+'Downloads' = '󰇚'
+'Music' = '󰝚'
+'Pictures' = '󰈟'
 
-# --- Git (sin la palabra "on", solo rama y estado sutil) ---
+# --- Git ---
 [git_branch]
 style = 'fg:purple'
 symbol = ' '
-format = '[$symbol$branch ]($style)'
-
+format = '[on](white) [$symbol$branch ]($style)'
 [git_status]
 style = 'fg:pink'
-format = '([$all_status]($style) )'
+format = '([$all_status$ahead_behind]($style) )'
 
-# --- Lenguajes (solo ícono + versión corta, sin paréntesis extra) ---
+[fill]
+symbol = ' '
+
+# --- Lenguajes ---
 [python]
 style = 'fg:yellow'
 symbol = ' '
-format = '[$symbol$version ]($style)'
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+pyenv_version_name = true
+pyenv_prefix = ''
 
 [nodejs]
 style = 'fg:mint'
 symbol = ' '
-format = '[$symbol$version ]($style)'
 
 [java]
 style = 'fg:pink'
 symbol = ' '
-format = '[$symbol$version ]($style)'
 
 [kotlin]
 style = 'fg:purple'
 symbol = ' '
-format = '[$symbol$version ]($style)'
 
 [php]
-style = 'fg:blue'
+style = 'fg:lightblue'
 symbol = ' '
-format = '[$symbol$version ]($style)'
 
-# --- Docker (solo el ícono cuando hay Dockerfile/compose) ---
+# --- Paquetes / Docker / Cloud ---
+[package]
+symbol = '󰏗 '
+style = 'fg:gray'
+
+[aws]
+symbol = ' '
+style = 'fg:yellow'
+format = '[$symbol($profile )(\[$duration\] )]($style)'
+
 [docker_context]
 symbol = ' '
 style = 'fg:cyan'
-format = '[$symbol]($style)'
+format = '[$symbol]($style) $path'
 detect_files = ['docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
 detect_extensions = ['Dockerfile']
 
-# --- Tiempo (solo si tarda más de 2 segundos) ---
+[jobs]
+symbol = ' '
+style = 'fg:pink'
+number_threshold = 1
+format = '[$symbol]($style)'
+
 [cmd_duration]
-min_time = 1000
-style = 'fg:muted'
-format = '[$duration ]($style)'
+min_time = 500
+style = 'fg:gray'
+format = '[$duration]($style)'
 
-# --- Flecha ---
 [character]
-success_symbol = '[→](fg:mint)'
-error_symbol = '[→](fg:pink)'
+success_symbol = '[❯](fg:mint bold)'
+error_symbol = '[❯](fg:pink bold)'
 
-# --- Paleta pastel suave (baja saturación / estilo zen) ---
-[palettes.pastel_calm]
-pink = '#f2b8c6'
-mint = '#b8e0d2'
-yellow = '#ead6a8'
-blue = '#b6d0e2'
-purple = '#cbb8e6'
-cyan = '#a8d5e5'
-muted = '#7b7891'
+# --- Paleta pastel (misma línea que tu Ghostty) ---
+[palettes.pastel]
+pink = '#ffb3ba'
+mint = '#baffc9'
+yellow = '#ffffba'
+lightblue = '#bae1ff'
+purple = '#cba6f7'
+cyan = '#89dceb'
+gray = '#6e6a86'
+white = '#e0def4'
+black = '#141e24'

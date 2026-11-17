@@ -1,47 +1,50 @@
-# --- Estética y Colores (Dark Minimalist & Pastel Calm) ---
-background = #13151a
-background-opacity = 0.94
-background-blur = 20
-foreground = #dcdbe6
-selection-background = #2c3040
-selection-foreground = #dcdbe6
-cursor-color = #b8e0d2
-cursor-text = #13151a
+# --- Estética y Colores (Dark Minimalist & Pasteles) ---
 
+#background = #141414
+#foreground = #e0def4
+#selection-background = #2d2d2d
+#cursor-color = #f4b8e4
 
-# Colores base (sincronizados con Starship y zsh-syntax-highlighting)
-palette = 0=#454454
-palette = 1=#f2b8c6
-palette = 2=#b8e0d2
-palette = 3=#ead6a8
-palette = 4=#b6d0e2
-palette = 5=#cbb8e6
-palette = 6=#a8d5e5
-palette = 7=#dcdbe6
+# Paleta normal
+palette = 0=#1b252b
+palette = 1=#ffb3ba
+palette = 2=#baffc9
+palette = 3=#ffffba
+palette = 4=#bae1ff
+palette = 5=#cba6f7
+palette = 6=#89dceb
+palette = 7=#e0def4
 
-# Colores brillantes (palette 8 atenúa las sugerencias de Zsh)
-palette = 8=#5c5a6e
-palette = 9=#f7cad4
-palette = 10=#c9eadf
-palette = 11=#f2e2bc
-palette = 12=#c7dceb
-palette = 13=#d8c9ee
-palette = 14=#bce0ed
-palette = 15=#ffffff
+# Paleta brillante (para bold / resaltados de comandos)
+palette = 8=#54666f
+palette = 9=#ffc9ce
+palette = 10=#c9ffd6
+palette = 11=#ffffc9
+palette = 12=#c9e9ff
+palette = 13=#ddbfff
+palette = 14=#a0e9f0
+palette = 15=#f4f2fa
 
-bold-is-bright = false
+bold-is-bright = true
+
 
 # --- Interfaz de Usuario (Minimalista) ---
 window-theme = dark
-font-family = "JetBrainsMono Nerd Font"
-font-size = 11
+font-size = 10
+adjust-cell-height = 25%
 window-padding-x = 24
-window-padding-y = 13
+window-padding-y = 24
 mouse-hide-while-typing = true
 
-# --- Shell y Rendimiento ---
-gtk-single-instance = true
-command = /bin/zsh
 
-# --- Shader Espacial Sutil ---
-custom-shader = shaders/astra-space.glsl
+
+# --- Rendimiento ---
+gtk-single-instance = true
+
+background = #141e24
+background-opacity = 0.92
+foreground = #e0def4
+selection-background = #2f3b42
+cursor-color = #f4b8e4
+
+command = /bin/zsh -l5
