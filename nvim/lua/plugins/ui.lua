@@ -1,0 +1,113 @@
+return {
+  -- Top buffer tabs for open files
+  {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    dependencies = "nvim-tree/nvim-web-devicons",
+    opts = {
+      options = {
+        diagnostics = "nvim_lsp",
+        separator_style = "thin",
+        offsets = {
+          { filetype = "neo-tree", text = "File Explorer", highlight = "Directory", separator = true },
+        },
+      },
+    },
+  },
+
+  -- Bottom statusline
+  {
+    "nvim-lualine/lualine.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {
+      options = {
+        theme = "catppuccin-nvim",
+        component_separators = "|",
+        section_separators = "",
+      },
+    },
+  },
+
+  -- Command line and minimalist notifications without animations
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      {
+        "rcarriga/nvim-notify",
+        opts = {
+          background_colour = "#13151a",
+          stages = "static",
+          timeout = 2500,
+        },
+      },
+    },
+    opts = {
+      lsp = {
+        override = {
+          ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+          ["vim.lsp.util.stylize_markdown"] = true,
+        },
+      },
+      presets = {
+        bottom_search = true,
+        command_palette = true,
+        long_message_to_split = true,
+        inc_rename = true,
+      },
+    },
+  },
+
+  -- Interactive keymap guide on Space press
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      delay = 400,
+    },
+  },
+
+  -- Session persistence per project folder
+  {
+    "folke/persistence.nvim",
+    event = "BufReadPre",
+    opts = {},
+    keys = {
+      { "<leader>qs", function() require("persistence").load() end, desc = "Restore project session" },
+    },
+  },
+  
+  -- Welcome dashboard when starting `nvim` without arguments
+  {
+    "goolord/alpha-nvim",
+    event = "VimEnter",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      local alpha = require("alpha")
+      local dashboard = require("alpha.themes.dashboard")
+
+      dashboard.section.header.val = {
+        "                                                     ",
+        "  ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗ ",
+        "  ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║ ",
+        "  ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║ ",
+        "  ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║ ",
+        "  ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║ ",
+        "  ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝ ",
+        "                    pastel_calm IDE                  ",
+      }
+
+      dashboard.section.buttons.val = {
+        dashboard.button("f", "  Find file", "<cmd>Telescope find_files<cr>"),
+        dashboard.button("g", "  Find text in project", "<cmd>Telescope live_grep<cr>"),
+        dashboard.button("e", "  File explorer", "<cmd>Neotree toggle<cr>"),
+        dashboard.button("s", "  Restore last session", "<cmd>lua require('persistence').load({ last = true })<cr>"),
+        dashboard.button("c", "  Neovim configuration", "<cmd>e ~/.config/nvim/init.lua<cr>"),
+        dashboard.button("q", "  Quit", "<cmd>qa<cr>"),
+      }
+
+      alpha.setup(dashboard.opts)
+    end,
+  },
+}

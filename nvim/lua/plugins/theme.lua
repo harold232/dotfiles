@@ -1,0 +1,61 @@
+return {
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
+    config = function()
+      require("catppuccin").setup({
+        flavour = "mocha",
+        transparent_background = true,
+        term_colors = true,
+        color_overrides = {
+          mocha = {
+            rosewater = "#f7cad4",
+            flamingo = "#f2b8c6",
+            pink = "#f2b8c6",
+            mauve = "#cbb8e6",
+            red = "#f2b8c6",
+            maroon = "#e8a5b6",
+            peach = "#ead6a8",
+            yellow = "#ead6a8",
+            green = "#b8e0d2",
+            teal = "#a8d5e5",
+            sky = "#a8d5e5",
+            sapphire = "#b6d0e2",
+            blue = "#b6d0e2",
+            lavender = "#cbb8e6",
+            text = "#dcdbe6",
+            subtext1 = "#c4c2d1",
+            subtext0 = "#aba9bc",
+            overlay2 = "#9391a6",
+            overlay1 = "#7b7891",
+            overlay0 = "#5c5a6e",
+            surface2 = "#454454",
+            surface1 = "#2c3040",
+            surface0 = "#1f222c",
+            base = "#13151a",
+            mantle = "#101217",
+            crust = "#0c0e12",
+          },
+        },
+        custom_highlights = function(colors)
+          return {
+            NormalFloat = { bg = "NONE" },
+            FloatBorder = { fg = colors.surface2, bg = "NONE" },
+            NeoTreeNormal = { bg = "NONE" },
+            NeoTreeNormalNC = { bg = "NONE" },
+            TelescopeNormal = { bg = "NONE" },
+            TelescopeBorder = { fg = colors.surface2, bg = "NONE" },
+            WhichKeyFloat = { bg = "#13151a" },
+            Pmenu = { bg = "#181b22", fg = colors.text },
+            PmenuSel = { bg = "#2c3040", fg = colors.green, bold = true },
+            WinSeparator = { fg = colors.surface1, bg = "NONE" },
+            CursorLine = { bg = "#1c1f29" },
+            Visual = { bg = "#2c3040" },
+          }
+        end,
+      })
+      vim.cmd.colorscheme("catppuccin")
+    end,
+  },
+}

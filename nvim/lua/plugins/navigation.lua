@@ -1,0 +1,149 @@
+return {
+  -- Sidebar file tree explorer
+  {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    cmd = "Neotree",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-tree/nvim-web-devicons",
+      "MunifTanjim/nui.nvim",
+    },
+    keys = {
+      { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "File explorer (Neo-tree)" },
+    },
+    opts = {
+      filesystem = {
+        use_libuv_file_watcher = true,
+        follow_current_file = { enabled = true },
+        filtered_items = { hide_dotfiles = false },
+      },
+    },
+  },
+  -- Edit folders like buffers
+  {
+    "stevearc/oil.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "-", "<cmd>Oil<cr>", desc = "Open parent directory (Oil)" },
+    },
+    opts = {
+      view_options = { show_hidden = true },
+    },
+  },
+
+  -- Quick file bookmarks
+  {
+    "ThePrimeagen/harpoon",
+    branch = "harpoon2",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = function()
+      local harpoon = require("harpoon")
+      harpoon:setup()
+      vim.keymap.set("n", "<leader>ha", function() harpoon:list():add() end, { desc = "Mark file (Harpoon)" })
+      vim.keymap.set("n", "<leader>hh", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = "Harpoon quick menu" })
+      vim.keymap.set("n", "<M-1>", function() harpoon:list():select(1) end, { desc = "Harpoon 1" })
+      vim.keymap.set("n", "<M-2>", function() harpoon:list():select(2) end, { desc = "Harpoon 2" })
+      vim.keymap.set("n", "<M-3>", function() harpoon:list():select(3) end, { desc = "Harpoon 3" })
+      vim.keymap.set("n", "<M-4>", function() harpoon:list():select(4) end, { desc = "Harpoon 4" })
+    end,
+  },
+
+  -- Global fuzzy finder for files and text
+  {
+    "nvim-telescope/telescope.nvim",
+    cmd = "Telescope",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<leader><leader>", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+      { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live grep (search project text)" },
+      { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Open buffers" },
+    },
+    opts = {
+      defaults = {
+        file_ignore_patterns = { "node_modules", ".git/", "target/", "__pycache__" },
+        preview = {
+          mime_hook = function(filepath, bufnr, opts)
+            local ext = vim.fn.fnamemodify(filepath, ":e"):lower()
+            local is_image = vim.tbl_contains({ "png", "jpg", "jpeg", "gif", "webp" }, ext)
+            if is_image then
+              local term = vim.api.nvim_open_term(bufnr, {})
+              local winid = opts.winid
+              local width = (winid and vim.api.nvim_win_is_valid(winid)) and vim.api.nvim_win_get_width(winid) or 60
+              local height = (winid and vim.api.nvim_win_is_valid(winid)) and vim.api.nvim_win_get_height(winid) or 30
+              width = math.max(10, width - 2)
+              height = math.max(5, height - 2)
+              local size_arg = string.format("--size=%dx%d", width, height)
+
+              vim.fn.jobstart({ "chafa", filepath, "--format=symbols", size_arg }, {
+                on_stdout = function(_, data)
+                  for _, d in ipairs(data) do
+                    vim.api.nvim_chan_send(term, d .. "\r\n")
+                  end
+                end,
+                stdout_buffered = true,
+              })
+            else
+              require("telescope.previewers.utils").set_preview_message(bufnr, opts.winid, "Binary cannot be previewed")
+            end
+          end,
+        },
+      },
+    },
+  },
+
+  -- Jump to any word on screen instantly
+  {
+    "folke/flash.nvim",
+    event = "VeryLazy",
+    keys = {
+      { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash jump" },
+    },
+    opts = {},
+  },
+
+  -- Floating terminal + Right side panel for AI CLI Agents
+  {
+    "akinsho/toggleterm.nvim",
+    version = "*",
+    cmd = { "ToggleTerm", "ToggleTermToggleAll" },
+    keys = {
+      { "<F7>", "<cmd>ToggleTerm direction=float<cr>", mode = { "n", "t" }, desc = "Floating terminal (F7)" },
+      { "<leader>ft", "<cmd>ToggleTerm direction=float<cr>", mode = { "n", "t" }, desc = "Floating terminal" },
+    },
+    config = function()
+      require("toggleterm").setup({
+        open_mapping = [[<F7>]],
+        direction = "float",
+        float_opts = { border = "rounded" },
+      })
+
+      vim.keymap.set({ "n", "t" }, "<leader>ft", "<cmd>ToggleTerm direction=float<cr>", { desc = "Floating terminal" })
+
+      local Terminal = require("toggleterm.terminal").Terminal
+
+      local ai_agent_panel = Terminal:new({
+        direction = "vertical",
+        count = 99,
+        on_open = function()
+          vim.cmd("vertical resize " .. math.floor(vim.o.columns * 0.40))
+          vim.cmd("startinsert!")
+        end,
+      })
+
+      vim.keymap.set({ "n", "t" }, "<leader>a", function()
+        ai_agent_panel:toggle()
+      end, { desc = "AI Agent side panel" })
+
+      function _G.set_terminal_keymaps()
+        local opts = { buffer = 0 }
+        vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], opts)
+        vim.keymap.set("t", "<C-q>", [[<C-\><C-n>]], opts)
+        vim.keymap.set("t", "<C-h>", [[<C-\><C-n><C-w>h]], opts)
+        vim.keymap.set("t", "<C-l>", [[<C-\><C-n><C-w>l]], opts)
+      end
+
+      vim.cmd("autocmd! TermOpen term://* lua set_terminal_keymaps()")
+    end,
+  },
+}
