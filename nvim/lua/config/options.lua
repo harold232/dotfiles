@@ -22,6 +22,7 @@ opt.expandtab = true
 opt.splitright = true
 opt.splitbelow = true
 opt.updatetime = 250
+opt.undofile = true -- Persistent undo history across editor restarts
 
 -- Auto-reload when files change on disk (e.g. via AI CLI agents)
 opt.autoread = true

@@ -12,9 +12,43 @@ map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 
--- Buffer navigation with Shift + H / L
-map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
-map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
+-- Buffer navigation with Shift + H / L (matches visual order in bufferline)
+map("n", "<S-h>", function()
+  local ok = pcall(vim.cmd, "BufferLineCyclePrev")
+  if not ok then vim.cmd("bprevious") end
+end, { desc = "Previous buffer" })
+
+map("n", "<S-l>", function()
+  local ok = pcall(vim.cmd, "BufferLineCycleNext")
+  if not ok then vim.cmd("bnext") end
+end, { desc = "Next buffer" })
+
+-- Close current buffer without closing window split
+local function close_current_buffer()
+  local bufnr = vim.api.nvim_get_current_buf()
+  if vim.bo[bufnr].modified then
+    local choice = vim.fn.confirm("Save changes before closing?", "&Yes\n&No\n&Cancel", 1)
+    if choice == 1 then
+      vim.cmd("silent! write")
+    elseif choice == 3 or choice == 0 then
+      return
+    end
+  end
+
+  local ok_cycle = pcall(vim.cmd, "BufferLineCyclePrev")
+  if not ok_cycle then
+    vim.cmd("bprevious")
+  end
+
+  if vim.api.nvim_get_current_buf() == bufnr then
+    vim.cmd("enew")
+  end
+
+  pcall(vim.api.nvim_buf_delete, bufnr, { force = true })
+end
+
+map("n", "<leader>bd", close_current_buffer, { desc = "Close buffer (keep layout)" })
+map("n", "<leader>x", close_current_buffer, { desc = "Close buffer (keep layout)" })
 
 -- Open URL or file under cursor with gx (resolves relative paths to current buffer)
 map("n", "gx", function()

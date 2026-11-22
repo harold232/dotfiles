@@ -30,6 +30,17 @@ return {
     end,
   },
 
+  -- Full Lua development support with auto-completion for Neovim runtime APIs
+  {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {
+      library = {
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },
+    },
+  },
+
   -- LSP servers, formatters, and debuggers manager (Mason)
   {
     "williamboman/mason.nvim",
@@ -45,17 +56,17 @@ return {
         "java-test",
         "sqls",
         "sql-formatter",
-        "ts_ls",
+        "typescript-language-server",
         "pyright",
         "ruff",
         "intelephense",
-        "html",
-        "cssls",
-        "jsonls",
-        "yamlls",
-        "dockerls",
-        "docker_compose_language_service",
-        "lua_ls",
+        "html-lsp",
+        "css-lsp",
+        "json-lsp",
+        "yaml-language-server",
+        "dockerfile-language-server",
+        "docker-compose-language-service",
+        "lua-language-server",
         "stylua",
         "marksman",
         "prettier",
@@ -95,7 +106,8 @@ return {
         callback = function(ev)
           local opts = { buffer = ev.buf }
           vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
-          vim.keymap.set("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { desc = "Go to references" }))
+          vim.keymap.set("n", "gr", "<cmd>Telescope lsp_references<cr>", vim.tbl_extend("force", opts, { desc = "Go to references (usages)" }))
+          vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<cr>", vim.tbl_extend("force", opts, { desc = "Go to implementations" }))
           vim.keymap.set("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "Hover documentation" }))
           vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, vim.tbl_extend("force", opts, { desc = "Code action" }))
         end,
@@ -214,5 +226,44 @@ return {
         lsp_format = "fallback",
       },
     },
+  },
+
+  -- IntelliJ-style usages & implementations at the right side of symbols
+  {
+    "Wansmer/symbol-usage.nvim",
+    event = "LspAttach",
+    opts = function()
+      local SymbolKind = vim.lsp.protocol.SymbolKind
+      return {
+        vt_position = "end_of_line",
+        kinds = {
+          SymbolKind.Function,
+          SymbolKind.Method,
+          SymbolKind.Class,
+          SymbolKind.Interface,
+          SymbolKind.Constructor,
+          SymbolKind.Field,
+          SymbolKind.Property,
+          SymbolKind.Variable,
+          SymbolKind.Constant,
+        },
+        text_format = function(symbol)
+          local res = {}
+
+          if symbol.references then
+            local usage = symbol.references == 1 and "usage" or "usages"
+            local num = symbol.references == 0 and "no" or symbol.references
+            table.insert(res, { ("   %s %s"):format(num, usage), "Comment" })
+          end
+
+          if symbol.implementation then
+            local impl = symbol.implementation == 1 and "impl" or "impls"
+            table.insert(res, { (" | %s %s"):format(symbol.implementation, impl), "Comment" })
+          end
+
+          return res
+        end,
+      }
+    end,
   },
 }

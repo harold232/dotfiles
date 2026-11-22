@@ -36,7 +36,7 @@ return {
     opts = {},
   },
 
-  -- Visual debugger with breakpoints
+  -- Visual debugger with breakpoints and execution stepping
   {
     "mfussenegger/nvim-dap",
     dependencies = {
@@ -46,6 +46,10 @@ return {
     keys = {
       { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
       { "<leader>dc", function() require("dap").continue() end, desc = "Start/Continue Debug" },
+      { "<leader>do", function() require("dap").step_over() end, desc = "Step Over" },
+      { "<leader>di", function() require("dap").step_into() end, desc = "Step Into" },
+      { "<leader>dO", function() require("dap").step_out() end, desc = "Step Out" },
+      { "<leader>dq", function() require("dap").terminate() end, desc = "Terminate Debug" },
       { "<leader>du", function() require("dapui").toggle() end, desc = "Debug UI" },
     },
     config = function()
@@ -53,22 +57,36 @@ return {
       dapui.setup()
       dap.listeners.after.event_initialized["dapui_config"] = function() dapui.open() end
       dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end
+      dap.listeners.before.event_exited["dapui_config"] = function() dapui.close() end
     end,
   },
 
-  -- Unit test runner
+  -- Unit test runner with Java/JUnit adapter
   {
     "nvim-neotest/neotest",
     dependencies = {
       "nvim-neotest/nvim-nio",
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
+      "rcasia/neotest-java",
     },
     keys = {
       { "<leader>tt", function() require("neotest").run.run() end, desc = "Run nearest test" },
+      { "<leader>tf", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run test file" },
       { "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Test summary panel" },
+      { "<leader>to", function() require("neotest").output.open({ enter = true }) end, desc = "Test output popup" },
     },
-    opts = {},
+    config = function()
+      local neotest = require("neotest")
+      local adapters = {}
+      local ok_java, neotest_java = pcall(require, "neotest-java")
+      if ok_java then
+        table.insert(adapters, neotest_java({ ignore_wrapper = false }))
+      end
+      neotest.setup({
+        adapters = adapters,
+      })
+    end,
   },
 
   -- Integrated HTTP client (.http)
