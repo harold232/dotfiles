@@ -1,47 +1,55 @@
-# --- Estética y Colores (Dark Minimalist & Pastel Calm) ---
-background = #262626
-background-opacity = 0.94
+# --- Estética Apple macOS (Space Gray & Clean Typography) ---
+background = #1c1c1e
+background-opacity = 0.98
 background-blur = 20
-foreground = #dcdbe6
-selection-background = #2c3040
-selection-foreground = #dcdbe6
-cursor-color = #b8e0d2
-cursor-text = #13151a
+foreground = #ffffff
+cursor-color = #ffffff
+cursor-style = bar
+cursor-style-blink = false
 
+# Selección nativa macOS (Azul Apple)
+selection-background = #0a84ff
+selection-foreground = #ffffff
 
-# Colores base (sincronizados con Starship y zsh-syntax-highlighting)
-palette = 0=#454454
-palette = 1=#f2b8c6
-palette = 2=#b8e0d2
-palette = 3=#ead6a8
-palette = 4=#b6d0e2
-palette = 5=#cbb8e6
-palette = 6=#a8d5e5
-palette = 7=#dcdbe6
-
-# Colores brillantes (palette 8 atenúa las sugerencias de Zsh)
-palette = 8=#5c5a6e
-palette = 9=#f7cad4
-palette = 10=#c9eadf
-palette = 11=#f2e2bc
-palette = 12=#c7dceb
-palette = 13=#d8c9ee
-palette = 14=#bce0ed
+# Colores del sistema Apple (macOS Dark Mode Palette)
+palette = 0=#1c1c1e
+palette = 1=#ff453a
+palette = 2=#32d74b
+palette = 3=#ffd60a
+palette = 4=#0a84ff
+palette = 5=#bf5af2
+palette = 6=#76d6ff
+palette = 7=#ffffff
+palette = 8=#48484a
+palette = 9=#ff6961
+palette = 10=#5cdb74
+palette = 11=#ffe566
+palette = 12=#5ac8fa
+palette = 13=#da8fff
+palette = 14=#a6e5ff
 palette = 15=#ffffff
 
 bold-is-bright = false
 
-# --- Interfaz de Usuario (Minimalista) ---
+# --- Interfaz de Usuario y Tipografía ---
 window-theme = dark
+gtk-titlebar = false
 font-family = "JetBrainsMono Nerd Font"
-font-size = 11
-window-padding-x = 24
-window-padding-y = 13
+font-size = 10
+adjust-cell-height = 5%
+# window-padding-x = 24
+# window-padding-y = 13
 mouse-hide-while-typing = true
+
+# --- Comportamiento y Portapapeles ---
+copy-on-select = clipboard
+confirm-close-surface = false
+scrollback-limit = 50000
 
 # --- Shell y Rendimiento ---
 gtk-single-instance = true
 command = /bin/zsh
 
-# --- Shader Espacial Sutil ---
-custom-shader = shaders/astra-space.glsl
+# --- Shader Espacial Sutil Activo ---
+custom-shader = /home/a_comsatel/.config/ghostty/shaders/astra-space.glsl
+custom-shader-animation = true

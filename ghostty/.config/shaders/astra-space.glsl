@@ -11,8 +11,8 @@ vec3 starLayer(vec2 uv, float scale, float speed, float time) {
     vec2 gv = fract(st) - 0.5;
 
     float n = hash21(id);
-    // Más poblado (24% de densidad)
-    if (n > 0.24) return vec3(0.0);
+    // Densidad reducida y sutil (14% de densidad para un cielo más limpio y despejado)
+    if (n > 0.14) return vec3(0.0);
 
     vec2 offset = vec2(fract(n * 34.12) - 0.5, fract(n * 78.23) - 0.5) * 0.65;
     float d = length(gv - offset);
@@ -23,10 +23,10 @@ vec3 starLayer(vec2 uv, float scale, float speed, float time) {
 
     // Tintes pastel sincronizados con Starship
     vec3 col = vec3(0.71, 0.82, 0.89);               // Azul hielo (#b6d0e2)
-    if (n < 0.08) col = vec3(0.80, 0.72, 0.90);      // Lavanda (#cbb8e6)
-    else if (n < 0.16) col = vec3(0.72, 0.88, 0.82); // Menta (#b8e0d2)
+    if (n < 0.05) col = vec3(0.80, 0.72, 0.90);      // Lavanda (#cbb8e6)
+    else if (n < 0.10) col = vec3(0.72, 0.88, 0.82); // Menta (#b8e0d2)
 
-    return col * star * 0.55;
+    return col * star * 0.85;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -40,9 +40,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     stars += starLayer(aspectUv, 15.0, 0.028, iTime);
     stars += starLayer(aspectUv + 17.3, 26.0, 0.014, iTime) * 0.65;
 
-    // Compensa el alfa premultiplicado de Ghostty para dibujar solo sobre el fondo
+    // Detecta el fondo de forma robusta por luminancia (evita errores de espacio de color sRGB/gamma)
     vec3 baseBg = term.a > 0.001 ? term.rgb / term.a : vec3(0.0);
-    float bgMask = 1.0 - smoothstep(0.03, 0.18, length(baseBg - vec3(0.075, 0.082, 0.102)));
+    float luma = dot(baseBg, vec3(0.299, 0.587, 0.114));
+    float bgMask = 1.0 - smoothstep(0.18, 0.35, luma);
     vec3 finalColor = term.rgb + stars * bgMask * term.a;
 
     fragColor = vec4(finalColor, term.a);
