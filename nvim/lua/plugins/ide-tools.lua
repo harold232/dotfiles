@@ -117,4 +117,30 @@ return {
     },
     opts = {},
   },
+
+  -- Database management inside Neovim (DBeaver alternative)
+  {
+    "kristijanhusak/vim-dadbod-ui",
+    dependencies = {
+      { "tpope/vim-dadbod", lazy = true },
+      { "kristijanhusak/vim-dadbod-completion", ft = { "sql", "mysql", "plsql" }, lazy = true },
+    },
+    cmd = {
+      "DBUI",
+      "DBUIToggle",
+      "DBUIAddConnection",
+      "DBUIFindBuffer",
+    },
+    init = function()
+      vim.g.db_ui_use_nerd_fonts = 1
+      vim.g.db_ui_show_database_icon = 1
+      vim.g.db_ui_winwidth = 34
+      vim.g.db_ui_auto_execute_table_helpers = 1
+      vim.g.db_ui_save_location = vim.fn.stdpath("data") .. "/db_ui"
+    end,
+    keys = {
+      { "<leader>D", "<cmd>DBUIToggle<cr>", desc = "Toggle Database UI (Dadbod)" },
+      { "<leader>Df", "<cmd>DBUIFindBuffer<cr>", desc = "Find DB Buffer" },
+    },
+  },
 }
