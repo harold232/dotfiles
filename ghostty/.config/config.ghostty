@@ -61,5 +61,5 @@ gtk-single-instance = true
 command = /bin/zsh
 
 # --- Shader Espacial Sutil Activo ---
-custom-shader = /home/a_comsatel/.config/ghostty/shaders/astra-space.glsl
+custom-shader = ~/.config/ghostty/shaders/astra-space.glsl
 custom-shader-animation = true

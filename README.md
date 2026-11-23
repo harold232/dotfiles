@@ -171,31 +171,26 @@ sudo apt install fzf ripgrep fd-find
 
 ---
 
-## 💻 Installation
+## 💻 Installation (One-Click Setup)
 
-Clone the repository and symlink or copy configs to your `$HOME` directory:
+This dotfiles repository is **100% cross-platform** and auto-detects **macOS** and **Linux**.
+
+To install on any new machine (Mac or Linux), simply clone and run the automated installer:
 
 ```bash
-# Clone repository
+# 1. Clone your dotfiles repository
 git clone git@github.com:harold232/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-# Ghostty
-mkdir -p ~/.config/ghostty/shaders
-cp -r ghostty/.config/* ~/.config/ghostty/
-
-# Neovim
-mkdir -p ~/.config/nvim
-cp -r nvim/* ~/.config/nvim/
-
-# Starship & Zsh
-cp starship/.config/starship.toml ~/.config/starship.toml
-cp zsh/.zshrc ~/.zshrc
-
-# Qutebrowser
-mkdir -p ~/.config/qutebrowser
-cp qutebrowser/.config/qutebrowser/config.py ~/.config/qutebrowser/config.py
+# 2. Run the cross-platform installer
+./install.sh
 ```
+
+### What `install.sh` does automatically:
+- **OS Detection:** Automatically identifies whether you are running macOS (Apple Silicon `arm64` or Intel) or Linux.
+- **Safety First:** Automatically creates `.bak` backups of any existing configurations before linking.
+- **Symlinking:** Safely links `ghostty`, `nvim`, `starship`, `zsh`, and `qutebrowser`.
+- **Tooling Verification:** Checks that essential tools (`zsh`, `nvim`, `ghostty`, `fx`, `ripgrep`, `fzf`) are present and provides the exact `brew` or `apt` command if anything is missing.
 
 ---
 

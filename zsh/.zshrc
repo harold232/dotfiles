@@ -7,8 +7,20 @@ export NVM_DIR="$HOME/.nvm"
 
 export PATH="$HOME/.local/bin:$GLASSFISH_HOME/bin:$BUN_INSTALL/bin:$HOME/.opencode/bin:$HOME/.kimi-code/bin:$HOME/.grok/bin:$PATH"
 
-# Homebrew (Linuxbrew)
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# =========================================================
+# 2. Homebrew (Multiplataforma Linux & macOS)
+# =========================================================
+if [ "$(uname -s)" = "Darwin" ]; then
+  if [ -f /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [ -f /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
+else
+  if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+  fi
+fi
 
 # =========================================================
 # 2. Autocompletado de Zsh
@@ -39,17 +51,24 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 
 # =========================================================
-# 4. Plugins de productividad y FZF
+# 5. Plugins de productividad y FZF (Linux & macOS)
 # =========================================================
-# Sugerencias en tiempo real (color gris pastel #6e6a86)
+# Sugerencias en tiempo real
 if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
   source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-  ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+elif [ -n "$HOMEBREW_PREFIX" ] && [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
+  source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 
 # FZF (Ctrl+R historial, Ctrl+T archivos)
-[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
-[ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+if [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]; then
+  source /usr/share/doc/fzf/examples/key-bindings.zsh
+  source /usr/share/doc/fzf/examples/completion.zsh
+elif [ -n "$HOMEBREW_PREFIX" ] && [ -f "$HOMEBREW_PREFIX/opt/fzf/shell/key-bindings.zsh" ]; then
+  source "$HOMEBREW_PREFIX/opt/fzf/shell/key-bindings.zsh"
+  source "$HOMEBREW_PREFIX/opt/fzf/shell/completion.zsh"
+fi
 
 # =========================================================
 # 5. Alias rápidos

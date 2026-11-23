@@ -128,10 +128,57 @@ return {
 
       local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-      -- Java runtime to execute the jdtls daemon (Eclipse 1.63+ requires Java 25)
-      local java_exec = "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"
-      if vim.fn.executable(java_exec) ~= 1 then
-        java_exec = "/usr/lib/jvm/java-21-openjdk-amd64/bin/java"
+      -- Cross-platform Java runtime detection (Linux & macOS)
+      local is_mac = vim.fn.has("mac") == 1 or vim.fn.has("macunix") == 1
+      local java_exec = "java"
+      local java_runtimes = {}
+
+      if is_mac then
+        local function mac_java_home(ver)
+          local handle = io.popen("/usr/libexec/java_home -v " .. ver .. " 2>/dev/null")
+          if handle then
+            local path = handle:read("*a"):gsub("%s+", "")
+            handle:close()
+            if path ~= "" and vim.fn.isdirectory(path) == 1 then
+              return path
+            end
+          end
+          return nil
+        end
+
+        local mac_daemon = mac_java_home("25") or mac_java_home("21")
+        if mac_daemon then
+          java_exec = mac_daemon .. "/bin/java"
+        end
+
+        for _, item in ipairs({
+          { name = "JavaSE-1.8", ver = "1.8", default = true },
+          { name = "JavaSE-17", ver = "17" },
+          { name = "JavaSE-21", ver = "21" },
+          { name = "JavaSE-25", ver = "25" },
+        }) do
+          local p = mac_java_home(item.ver)
+          if p then
+            table.insert(java_runtimes, { name = item.name, path = p, default = item.default })
+          end
+        end
+      else
+        if vim.fn.executable("/usr/lib/jvm/java-25-openjdk-amd64/bin/java") == 1 then
+          java_exec = "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"
+        elseif vim.fn.executable("/usr/lib/jvm/java-21-openjdk-amd64/bin/java") == 1 then
+          java_exec = "/usr/lib/jvm/java-21-openjdk-amd64/bin/java"
+        end
+
+        for _, item in ipairs({
+          { name = "JavaSE-1.8", path = "/usr/lib/jvm/java-8-openjdk-amd64", default = true },
+          { name = "JavaSE-17", path = "/usr/lib/jvm/java-17-openjdk-amd64" },
+          { name = "JavaSE-21", path = "/usr/lib/jvm/java-21-openjdk-amd64" },
+          { name = "JavaSE-25", path = "/usr/lib/jvm/java-25-openjdk-amd64" },
+        }) do
+          if vim.fn.isdirectory(item.path) == 1 then
+            table.insert(java_runtimes, item)
+          end
+        end
       end
 
       local function attach_jdtls(bufnr)
@@ -164,25 +211,7 @@ return {
           settings = {
             java = {
               configuration = {
-                runtimes = {
-                  {
-                    name = "JavaSE-1.8",
-                    path = "/usr/lib/jvm/java-8-openjdk-amd64",
-                    default = true,
-                  },
-                  {
-                    name = "JavaSE-17",
-                    path = "/usr/lib/jvm/java-17-openjdk-amd64",
-                  },
-                  {
-                    name = "JavaSE-21",
-                    path = "/usr/lib/jvm/java-21-openjdk-amd64",
-                  },
-                  {
-                    name = "JavaSE-25",
-                    path = "/usr/lib/jvm/java-25-openjdk-amd64",
-                  },
-                },
+                runtimes = java_runtimes,
               },
             },
           },
