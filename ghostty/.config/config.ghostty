@@ -1,4 +1,4 @@
-# --- Estética Apple macOS (Space Gray & Clean Typography) ---
+# --- Estética Space Gray & Paleta Pastel Zen ---
 background = #1c1c1e
 background-opacity = 0.98
 background-blur = 20
@@ -7,26 +7,28 @@ cursor-color = #ffffff
 cursor-style = bar
 cursor-style-blink = false
 
-# Selección nativa macOS (Azul Apple)
-selection-background = #0a84ff
+# Selección suave minimalista
+selection-background = #363a4f
 selection-foreground = #ffffff
 
-# Colores del sistema Apple (macOS Dark Mode Palette)
+# Paleta Pastel Zen (100% sincronizada con Starship y baja fatiga visual)
 palette = 0=#1c1c1e
-palette = 1=#ff453a
-palette = 2=#32d74b
-palette = 3=#ffd60a
-palette = 4=#0a84ff
-palette = 5=#bf5af2
-palette = 6=#76d6ff
-palette = 7=#ffffff
-palette = 8=#48484a
-palette = 9=#ff6961
-palette = 10=#5cdb74
-palette = 11=#ffe566
-palette = 12=#5ac8fa
-palette = 13=#da8fff
-palette = 14=#a6e5ff
+palette = 1=#f2b8c6
+palette = 2=#b8e0d2
+palette = 3=#ead6a8
+palette = 4=#b6d0e2
+palette = 5=#cbb8e6
+palette = 6=#a8d5e5
+palette = 7=#dcdbe6
+
+# Colores brillantes (palette 8 atenúa las sugerencias de Zsh)
+palette = 8=#5c5a6e
+palette = 9=#f7cad4
+palette = 10=#c9eadf
+palette = 11=#f2e2bc
+palette = 12=#c7dceb
+palette = 13=#d8c9ee
+palette = 14=#bce0ed
 palette = 15=#ffffff
 
 bold-is-bright = false
@@ -37,14 +39,22 @@ gtk-titlebar = false
 font-family = "JetBrainsMono Nerd Font"
 font-size = 10
 adjust-cell-height = 5%
-# window-padding-x = 24
-# window-padding-y = 13
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
 mouse-hide-while-typing = true
 
 # --- Comportamiento y Portapapeles ---
 copy-on-select = false
 confirm-close-surface = false
 scrollback-limit = 50000
+
+# --- División de Paneles (Splits) ---
+keybind = ctrl+shift+d=new_split:right
+keybind = ctrl+shift+e=new_split:down
+keybind = ctrl+shift+z=toggle_split_zoom
+keybind = ctrl+shift+w=close_surface
+unfocused-split-opacity = 0.85
 
 # --- Shell y Rendimiento ---
 gtk-single-instance = true
