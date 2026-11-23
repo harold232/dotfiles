@@ -29,3 +29,27 @@ opt.autoread = true
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
   command = "if mode() != 'c' | checktime | endif",
 })
+
+-- Neovim 0.12+ Treesitter compatibility patch for query predicate captures
+-- Neovim 0.12 changed match captures from TSNode to TSNode[], breaking plugins expecting single TSNode
+do
+  local orig_get_node_text = vim.treesitter.get_node_text
+  vim.treesitter.get_node_text = function(node, source, opts)
+    if type(node) == "table" and not (node.range or node.type) then
+      node = node[#node] or node[1]
+    end
+    if not node then return "" end
+    return orig_get_node_text(node, source, opts)
+  end
+
+  local orig_get_range = vim.treesitter.get_range
+  if orig_get_range then
+    vim.treesitter.get_range = function(node, source, metadata)
+      if type(node) == "table" and not (node.range or node.type) then
+        node = node[#node] or node[1]
+      end
+      if not node then return { 0, 0, 0, 0 } end
+      return orig_get_range(node, source, metadata)
+    end
+  end
+end
