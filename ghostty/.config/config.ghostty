@@ -42,7 +42,7 @@ adjust-cell-height = 5%
 mouse-hide-while-typing = true
 
 # --- Comportamiento y Portapapeles ---
-copy-on-select = clipboard
+copy-on-select = false
 confirm-close-surface = false
 scrollback-limit = 50000
 
