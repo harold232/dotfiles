@@ -11,22 +11,22 @@ vec3 starLayer(vec2 uv, float scale, float speed, float time) {
     vec2 gv = fract(st) - 0.5;
 
     float n = hash21(id);
-    // Densidad reducida y sutil (14% de densidad para un cielo más limpio y despejado)
-    if (n > 0.14) return vec3(0.0);
+    // Densidad ultra sutil y despejada (8% de densidad para un cielo más limpio y relajante)
+    if (n > 0.08) return vec3(0.0);
 
     vec2 offset = vec2(fract(n * 34.12) - 0.5, fract(n * 78.23) - 0.5) * 0.65;
     float d = length(gv - offset);
 
     float twinkle = 0.65 + 0.35 * sin(time * 1.8 + n * 62.8);
-    float size = mix(0.014, 0.030, fract(n * 19.7));
+    float size = mix(0.012, 0.026, fract(n * 19.7));
     float star = smoothstep(size, 0.0, d) * twinkle;
 
     // Tintes pastel sincronizados con Starship
     vec3 col = vec3(0.71, 0.82, 0.89);               // Azul hielo (#b6d0e2)
-    if (n < 0.05) col = vec3(0.80, 0.72, 0.90);      // Lavanda (#cbb8e6)
-    else if (n < 0.10) col = vec3(0.72, 0.88, 0.82); // Menta (#b8e0d2)
+    if (n < 0.025) col = vec3(0.80, 0.72, 0.90);     // Lavanda (#cbb8e6)
+    else if (n < 0.055) col = vec3(0.72, 0.88, 0.82);// Menta (#b8e0d2)
 
-    return col * star * 0.85;
+    return col * star * 0.70;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {

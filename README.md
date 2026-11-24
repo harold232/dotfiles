@@ -40,7 +40,7 @@ dotfiles/
 │   └── .config/
 │       ├── config.ghostty          # Terminal appearance, keybindings, and padding
 │       └── shaders/
-│           └── astra-space.glsl    # Subtle GLSL starfield shader (14% density)
+│           └── astra-space.glsl    # Subtle GLSL starfield shader (8% density)
 ├── nvim/
 │   ├── init.lua                    # Editor entry point
 │   ├── lazy-lock.json              # Plugin manager lockfile
@@ -74,7 +74,7 @@ dotfiles/
 ### Ghostty
 - **Window Layout:** Borderless (`gtk-titlebar = false`) with typography set to `JetBrainsMono Nerd Font` at `10pt` with `5%` vertical cell expansion.
 - **Padding:** Calibrated to `window-padding-x = 8`, `window-padding-y = 6`, and `window-padding-balance = true` to prevent text from touching screen edges without wasting terminal space.
-- **Shader:** `astra-space.glsl` features a 14% star density with sRGB luminance masking, ensuring stars render only on deep background areas and never behind rendered text.
+- **Shader:** `astra-space.glsl` features an 8% star density with sRGB luminance masking, ensuring stars render only on deep background areas and never behind rendered text.
 - **Split Management:**
   - `Ctrl + Shift + D`: Split vertically (open new pane to the right).
   - `Ctrl + Shift + E`: Split horizontally (open new pane below).
@@ -103,7 +103,12 @@ dotfiles/
 - **REST Client (`kulala.nvim`):**
   - Native execution of `.http` and `.rest` files directly within buffers.
   - `<leader>Rs`: Dispatch HTTP request under cursor and inspect latency, headers, and formatted JSON response.
+- **Autocompletion (`blink.cmp`):**
+  - Instant LSP, snippets, and buffer completions.
+  - `Ctrl + e`: Dismiss/hide completion popup without inserting characters or extra spaces.
+  - `Ctrl + Space`: Reopen/trigger completion list manually in Insert mode.
 - **File and Buffer Navigation:**
+  - `Ctrl + d` / `Ctrl + u`: Half-page scroll down / up with centered viewport cursor (`zz`).
   - `<leader><leader>`: Fuzzy search project files via Telescope (includes hidden environment files).
   - `<CR>` on image files in Telescope opens the image in the system viewer (`Loupe` or `xdg-open`).
   - `<leader>e`: Toggle Neo-tree file explorer.
@@ -142,6 +147,9 @@ dotfiles/
 | `<leader><leader>` | Neovim | Find files (Telescope) |
 | `<leader>fg` | Neovim | Live grep project text |
 | `<leader>bd` | Neovim | Close active buffer (keeps window layout) |
+| `Ctrl + d` / `Ctrl + u` | Neovim | Scroll half page down / up (centered cursor) |
+| `Ctrl + e` | Neovim | Dismiss autocompletion menu (Insert mode) |
+| `Ctrl + Space` | Neovim | Trigger / reopen autocompletion popup (Insert mode) |
 | `Ctrl + Shift + D` | Ghostty | Open vertical split (right) |
 | `Ctrl + Shift + E` | Ghostty | Open horizontal split (down) |
 | `Ctrl + Shift + Z` | Ghostty | Toggle zoom on active pane |

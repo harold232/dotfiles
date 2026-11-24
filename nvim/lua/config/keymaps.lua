@@ -12,6 +12,10 @@ map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 
+-- Half-page scrolling with centered cursor
+map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down half page and center" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up half page and center" })
+
 -- Buffer navigation with Shift + H / L (matches visual order in bufferline)
 map("n", "<S-h>", function()
   local ok = pcall(vim.cmd, "BufferLineCyclePrev")
