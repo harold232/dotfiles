@@ -18,7 +18,7 @@ A minimal, high-performance terminal workspace designed for Java and backend dev
 
 | Color Name | Hex Code | Role |
 | :--- | :--- | :--- |
-| Space Gray | `#1c1c1e` | Main window, editor background, statusline base |
+| Deep Void Onyx | `#08080a` | Main window, terminal background, statusline base |
 | Surface Dark | `#2c2c2e` | Inactive tabs, floating panels, elevated surfaces |
 | Selection Slate | `#363a4f` | Visual mode selections, cursorline highlights |
 | Pure White | `#ffffff` | Primary text, bar cursor |
@@ -40,7 +40,7 @@ dotfiles/
 │   └── .config/
 │       ├── config.ghostty          # Terminal appearance, keybindings, and padding
 │       └── shaders/
-│           └── astra-space.glsl    # Subtle GLSL starfield shader (8% density)
+│           └── astra-space.glsl    # Subtle 3D perspective starfield shader (8% density)
 ├── nvim/
 │   ├── init.lua                    # Editor entry point
 │   ├── lazy-lock.json              # Plugin manager lockfile
@@ -73,8 +73,8 @@ dotfiles/
 
 ### Ghostty
 - **Window Layout:** Borderless (`gtk-titlebar = false`) with typography set to `JetBrainsMono Nerd Font` at `10pt` with `5%` vertical cell expansion.
-- **Padding:** Calibrated to `window-padding-x = 8`, `window-padding-y = 6`, and `window-padding-balance = true` to prevent text from touching screen edges without wasting terminal space.
-- **Shader:** `astra-space.glsl` features an 8% star density with sRGB luminance masking, ensuring stars render only on deep background areas and never behind rendered text.
+- **Padding & Opacity:** Calibrated to `window-padding-x = 8`, `window-padding-y = 6`, `background-opacity = 0.91`, and `background-blur = 35` for balanced spacing and enhanced frosted glass transparency.
+- **Shader:** `astra-space.glsl` implements a 3D perspective starfield with smooth forward motion (stars traveling towards the viewer with depth scaling and subtle radial streak), delicate pinpoint stars, and sRGB luminance masking so stars never render behind text.
 - **Split Management:**
   - `Ctrl + Shift + D`: Split vertically (open new pane to the right).
   - `Ctrl + Shift + E`: Split horizontally (open new pane below).
