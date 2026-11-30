@@ -140,6 +140,8 @@ dotfiles/
 | :--- | :--- | :--- |
 | `<leader>D` | Neovim | Toggle Database Explorer (Dadbod UI) |
 | `<leader>S` | Neovim | Execute SQL query under cursor / selection (Dadbod) |
+| `<leader>mp` / `Ctrl+Shift+V` | Neovim | Toggle Live Markdown Preview with Mermaid & KaTeX (Browser) |
+| `<leader>mt` | Neovim | Toggle in-buffer visual Markdown rendering (render-markdown) |
 | `<leader>Rs` | Neovim | Execute HTTP request under cursor (Kulala) |
 | `<leader>tt` | Neovim | Run nearest test |
 | `<leader>tf` | Neovim | Run test file |
