@@ -231,10 +231,28 @@ return {
     end,
   },
 
-  -- Format on save (Ctrl+S)
+  -- Manual code formatting on demand (<leader>cf or <leader>F; disabled on save to avoid Git diffs against IntelliJ)
   {
     "stevearc/conform.nvim",
-    event = "BufWritePre",
+    cmd = { "ConformInfo" },
+    keys = {
+      {
+        "<leader>cf",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end,
+        mode = { "n", "v" },
+        desc = "Format file or selection",
+      },
+      {
+        "<leader>F",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end,
+        mode = { "n", "v" },
+        desc = "Format file or selection",
+      },
+    },
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
@@ -249,10 +267,6 @@ return {
         yaml = { "prettier" },
         markdown = { "prettier" },
         sql = { "sql_formatter" },
-      },
-      format_on_save = {
-        timeout_ms = 1000,
-        lsp_format = "fallback",
       },
     },
   },

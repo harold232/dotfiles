@@ -150,6 +150,7 @@ dotfiles/
 | `<leader><leader>` | Neovim | Find files (Telescope) |
 | `<leader>fg` | Neovim | Live grep project text |
 | `<leader>bd` | Neovim | Close active buffer (keeps window layout) |
+| `<leader>cf` / `<leader>F` | Neovim | Format current file or visual selection (on demand) |
 | `<leader>z` | Neovim | Toggle zoom / maximize active window split |
 | `Ctrl + d` / `Ctrl + u` | Neovim | Scroll half page down / up (centered cursor) |
 | `Ctrl + e` | Neovim | Dismiss autocompletion menu (Insert mode) |
