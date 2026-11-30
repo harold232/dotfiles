@@ -30,24 +30,20 @@ return {
         end,
       })
 
-      -- Clean up orphaned empty [No Name] buffer created by netrw hijack when a real file is opened
+      -- Clean up orphaned directory or empty [No Name] buffers when a real file is opened
       vim.api.nvim_create_autocmd("BufEnter", {
-        desc = "Clean up startup [No Name] buffer when a real file is opened",
+        desc = "Clean up startup directory or [No Name] buffer when a real file is opened",
         callback = function(args)
           if vim.bo[args.buf].buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" then
             return
           end
           vim.schedule(function()
             for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-              if bufnr ~= args.buf
-                and vim.api.nvim_buf_is_valid(bufnr)
-                and vim.api.nvim_buf_is_loaded(bufnr)
-                and vim.api.nvim_buf_get_name(bufnr) == ""
-                and not vim.bo[bufnr].modified
-                and vim.bo[bufnr].buftype == ""
-              then
-                local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-                if #lines <= 1 and (lines[1] == "" or lines[1] == nil) then
+              if bufnr ~= args.buf and vim.api.nvim_buf_is_valid(bufnr) then
+                local name = vim.api.nvim_buf_get_name(bufnr)
+                if (name ~= "" and vim.fn.isdirectory(name) == 1)
+                  or (name == "" and not vim.bo[bufnr].modified and vim.bo[bufnr].buftype == "")
+                then
                   vim.bo[bufnr].buflisted = false
                   if #vim.fn.win_findbuf(bufnr) == 0 then
                     pcall(vim.api.nvim_buf_delete, bufnr, { force = true })
@@ -64,7 +60,7 @@ return {
       filesystem = {
         use_libuv_file_watcher = true,
         follow_current_file = { enabled = true },
-        hijack_netrw_behavior = "open_default",
+        hijack_netrw_behavior = "disabled",
         filtered_items = {
           visible = true,
           hide_dotfiles = false,
@@ -75,19 +71,15 @@ return {
         {
           event = "file_opened",
           handler = function()
-            -- Automatically clean up any orphaned empty [No Name] buffer created by netrw hijack
+            -- Automatically clean up any orphaned empty [No Name] buffer
             vim.schedule(function()
               local current = vim.api.nvim_get_current_buf()
               for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-                if bufnr ~= current
-                  and vim.api.nvim_buf_is_valid(bufnr)
-                  and vim.api.nvim_buf_is_loaded(bufnr)
-                  and vim.api.nvim_buf_get_name(bufnr) == ""
-                  and not vim.bo[bufnr].modified
-                  and vim.bo[bufnr].buftype == ""
-                then
-                  local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-                  if #lines <= 1 and (lines[1] == "" or lines[1] == nil) then
+                if bufnr ~= current and vim.api.nvim_buf_is_valid(bufnr) then
+                  local name = vim.api.nvim_buf_get_name(bufnr)
+                  if (name ~= "" and vim.fn.isdirectory(name) == 1)
+                    or (name == "" and not vim.bo[bufnr].modified and vim.bo[bufnr].buftype == "")
+                  then
                     vim.bo[bufnr].buflisted = false
                     if #vim.fn.win_findbuf(bufnr) == 0 then
                       pcall(vim.api.nvim_buf_delete, bufnr, { force = true })
