@@ -1,5 +1,5 @@
 # --- Estética Space Gray & Paleta Pastel Zen ---
-background = #08080a
+background = #18181b
 background-opacity = 0.91
 background-blur = 35
 foreground = #ffffff
@@ -12,7 +12,7 @@ selection-background = #363a4f
 selection-foreground = #ffffff
 
 # Paleta Pastel Zen (100% sincronizada con Starship y baja fatiga visual)
-palette = 0=#08080a
+palette = 0=#18181b
 palette = 1=#f2b8c6
 palette = 2=#b8e0d2
 palette = 3=#ead6a8

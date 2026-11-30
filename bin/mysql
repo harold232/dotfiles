@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# MySQL CLI Wrapper for seamless vim-dadbod & terminal usage
+# Automatically converts -p<password> into MYSQL_PWD to eliminate
+# the noisy stderr warning: "Using a password on the command line..."
+# ==============================================================================
+
+REAL_MYSQL=""
+for candidate in /usr/bin/mysql /usr/local/bin/mysql /opt/homebrew/bin/mysql /home/linuxbrew/.linuxbrew/bin/mysql; do
+  if [ -x "$candidate" ] && [ "$candidate" != "${BASH_SOURCE[0]}" ]; then
+    REAL_MYSQL="$candidate"
+    break
+  fi
+done
+
+if [ -z "$REAL_MYSQL" ]; then
+  REAL_MYSQL="$(type -a -p mysql 2>/dev/null | grep -v "${BASH_SOURCE[0]}" | head -n 1)"
+fi
+
+if [ -z "$REAL_MYSQL" ]; then
+  echo "Error: real mysql binary not found in system." >&2
+  exit 1
+fi
+
+args=()
+for arg in "$@"; do
+  if [[ "$arg" =~ ^-p(.+)$ ]]; then
+    export MYSQL_PWD="${BASH_REMATCH[1]}"
+  elif [[ "$arg" =~ ^--password=(.*)$ ]]; then
+    export MYSQL_PWD="${BASH_REMATCH[1]}"
+  else
+    args+=("$arg")
+  fi
+done
+
+exec "$REAL_MYSQL" "${args[@]}"

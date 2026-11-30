@@ -18,7 +18,7 @@ A minimal, high-performance terminal workspace designed for Java and backend dev
 
 | Color Name | Hex Code | Role |
 | :--- | :--- | :--- |
-| Deep Void Onyx | `#08080a` | Main window, terminal background, statusline base |
+| Zinc Charcoal | `#18181b` | Main window, terminal background, statusline base |
 | Surface Dark | `#2c2c2e` | Inactive tabs, floating panels, elevated surfaces |
 | Selection Slate | `#363a4f` | Visual mode selections, cursorline highlights |
 | Pure White | `#ffffff` | Primary text, bar cursor |
@@ -139,6 +139,7 @@ dotfiles/
 | Keybinding | Context | Action |
 | :--- | :--- | :--- |
 | `<leader>D` | Neovim | Toggle Database Explorer (Dadbod UI) |
+| `<leader>S` | Neovim | Execute SQL query under cursor / selection (Dadbod) |
 | `<leader>Rs` | Neovim | Execute HTTP request under cursor (Kulala) |
 | `<leader>tt` | Neovim | Run nearest test |
 | `<leader>tf` | Neovim | Run test file |
@@ -147,6 +148,7 @@ dotfiles/
 | `<leader><leader>` | Neovim | Find files (Telescope) |
 | `<leader>fg` | Neovim | Live grep project text |
 | `<leader>bd` | Neovim | Close active buffer (keeps window layout) |
+| `<leader>z` | Neovim | Toggle zoom / maximize active window split |
 | `Ctrl + d` / `Ctrl + u` | Neovim | Scroll half page down / up (centered cursor) |
 | `Ctrl + e` | Neovim | Dismiss autocompletion menu (Insert mode) |
 | `Ctrl + Space` | Neovim | Trigger / reopen autocompletion popup (Insert mode) |

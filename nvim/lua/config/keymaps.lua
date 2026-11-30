@@ -12,6 +12,19 @@ map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 
+-- Toggle maximize / zoom current window split (true 100% full-screen zoom)
+local function toggle_maximize_split()
+  if vim.t.zoom_tab then
+    pcall(vim.cmd, "tabclose")
+  else
+    pcall(vim.cmd, "tab split")
+    vim.t.zoom_tab = true
+  end
+end
+
+map("n", "<leader>z", toggle_maximize_split, { desc = "Toggle zoom window split (Full Screen)" })
+map("n", "<leader>wm", toggle_maximize_split, { desc = "Toggle zoom window split (Full Screen)" })
+
 -- Half-page scrolling with centered cursor
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down half page and center" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up half page and center" })

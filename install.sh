@@ -91,6 +91,10 @@ link_config "${DOTFILES_DIR}/zsh/.zshrc" "${HOME}/.zshrc"
 # Qutebrowser
 link_config "${DOTFILES_DIR}/qutebrowser/.config/qutebrowser" "${HOME}/.config/qutebrowser"
 
+# MySQL CLI Silent Wrapper (suppresses password warning for Dadbod)
+chmod +x "${DOTFILES_DIR}/bin/mysql"
+link_config "${DOTFILES_DIR}/bin/mysql" "${HOME}/.local/bin/mysql"
+
 # ------------------------------------------------------------------------------
 # 4. Environment Sanity Check
 # ------------------------------------------------------------------------------

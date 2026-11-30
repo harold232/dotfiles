@@ -10,7 +10,29 @@ return {
         separator_style = "thin",
         offsets = {
           { filetype = "neo-tree", text = "File Explorer", highlight = "Directory", separator = true },
+          { filetype = "dbui", text = "Database", highlight = "Directory", separator = true },
         },
+        custom_filter = function(buf_number)
+          local ft = vim.bo[buf_number].filetype
+          local name = vim.api.nvim_buf_get_name(buf_number)
+
+          -- Filter out directory buffers (e.g. from `nvim .`)
+          if name ~= "" and vim.fn.isdirectory(name) == 1 then
+            return false
+          end
+
+          -- Don't show sidebars or output panels in tabs
+          if ft == "neo-tree" or ft == "dbui" or ft == "dbout" or ft == "qf" or ft == "help" then
+            return false
+          end
+
+          -- Don't clutter tabs with Dadbod UI auto-generated queries
+          if name:match("[/\\]db_ui[/\\]") then
+            return false
+          end
+
+          return true
+        end,
       },
     },
   },

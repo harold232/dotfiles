@@ -12,15 +12,15 @@ float hash21(vec2 p) {
 // Capa de estrellas proyectadas en 3D (perspectiva hacia el observador)
 vec3 starLayer3D(vec2 uv, float z, float layerSeed) {
     // uv está centrado en (0,0) y normalizado con el alto de la pantalla
-    // Mayor escala para generar puntitos finos y bien repartidos
-    float scale = 15.0;
+    // Escala para distribuir los puntitos bien separados y armónicos
+    float scale = 13.0;
     vec2 st = uv * (z * scale) + vec2(layerSeed * 19.31, layerSeed * 73.17);
     vec2 id = floor(st);
     vec2 gv = fract(st) - 0.5;
 
     float n = hash21(id);
-    // Mayor cantidad de puntitos estelares (20% por celda)
-    if (n > 0.20) return vec3(0.0);
+    // Densidad calibrada con precisión al 10% por celda
+    if (n > 0.10) return vec3(0.0);
 
     vec2 offset = vec2(fract(n * 34.12) - 0.5, fract(n * 78.23) - 0.5) * 0.65;
     vec2 delta = gv - offset;
@@ -45,8 +45,8 @@ vec3 starLayer3D(vec2 uv, float z, float layerSeed) {
 
     // Paleta Pastel Zen sincronizada
     vec3 col = vec3(0.71, 0.82, 0.89);               // Azul hielo (#b6d0e2)
-    if (n < 0.06) col = vec3(0.80, 0.72, 0.90);      // Lavanda (#cbb8e6)
-    else if (n < 0.12) col = vec3(0.72, 0.88, 0.82); // Menta (#b8e0d2)
+    if (n < 0.03) col = vec3(0.80, 0.72, 0.90);      // Lavanda (#cbb8e6)
+    else if (n < 0.06) col = vec3(0.72, 0.88, 0.82); // Menta (#b8e0d2)
 
     // Brillo sutil balanceado
     float brightness = mix(0.70, 0.35, z);
@@ -61,9 +61,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // Coordenadas normalizadas con centro en (0,0) y corrección de aspecto cuadrado
     vec2 centerUv = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
 
-    // 5 capas escalonadas en profundidad continua para mayor volumen de puntitos
+    // 4 capas escalonadas en profundidad continua (flujo 3D suave y continuo)
     vec3 stars = vec3(0.0);
-    const float NUM_LAYERS = 5.0;
+    const float NUM_LAYERS = 4.0;
     const float SPEED = 0.024;
 
     for (float i = 0.0; i < NUM_LAYERS; i++) {

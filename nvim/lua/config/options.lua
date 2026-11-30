@@ -1,6 +1,20 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- Disable built-in netrw to avoid duplicate directory tree buffers
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- Unlist directory buffers so they never appear in buffer rotation or tabs
+vim.api.nvim_create_autocmd({ "BufEnter", "BufReadPost" }, {
+  callback = function(args)
+    local name = vim.api.nvim_buf_get_name(args.buf)
+    if name ~= "" and vim.fn.isdirectory(name) == 1 then
+      vim.bo[args.buf].buflisted = false
+    end
+  end,
+})
+
 local opt = vim.opt
 
 -- Appearance and line numbers

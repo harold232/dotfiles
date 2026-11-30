@@ -137,9 +137,27 @@ return {
       vim.g.db_ui_winwidth = 34
       vim.g.db_ui_auto_execute_table_helpers = 1
       vim.g.db_ui_save_location = vim.fn.stdpath("data") .. "/db_ui"
+
+      -- Prevent database query scratch files from polluting buffer list
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "BufEnter" }, {
+        pattern = "*",
+        callback = function(args)
+          local name = vim.api.nvim_buf_get_name(args.buf)
+          if name:match("[/\\]db_ui[/\\]") or vim.bo[args.buf].filetype == "dbout" or vim.bo[args.buf].filetype == "dbui" then
+            vim.bo[args.buf].buflisted = false
+          end
+        end,
+      })
     end,
     keys = {
-      { "<leader>D", "<cmd>DBUIToggle<cr>", desc = "Toggle Database UI (Dadbod)" },
+      {
+        "<leader>D",
+        function()
+          pcall(vim.cmd, "Neotree close")
+          vim.cmd("DBUIToggle")
+        end,
+        desc = "Toggle Database UI (Dadbod)",
+      },
       { "<leader>Df", "<cmd>DBUIFindBuffer<cr>", desc = "Find DB Buffer" },
     },
   },
