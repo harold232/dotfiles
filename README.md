@@ -18,7 +18,7 @@ A minimal, high-performance terminal workspace designed for Java and backend dev
 
 | Color Name | Hex Code | Role |
 | :--- | :--- | :--- |
-| Zinc Charcoal | `#18181b` | Main window, terminal background, statusline base |
+| Misty Pine / Zinc Charcoal | `#141c1a` / `#18181b` | Terminal background presets (Rain shader / 3D Starfield shader) |
 | Surface Dark | `#2c2c2e` | Inactive tabs, floating panels, elevated surfaces |
 | Selection Slate | `#363a4f` | Visual mode selections, cursorline highlights |
 | Pure White | `#ffffff` | Primary text, bar cursor |
@@ -140,7 +140,7 @@ dotfiles/
 | :--- | :--- | :--- |
 | `<leader>D` | Neovim | Toggle Database Explorer (Dadbod UI) |
 | `<leader>S` | Neovim | Execute SQL query under cursor / selection (Dadbod) |
-| `<leader>mp` / `Ctrl+Shift+V` | Neovim | Toggle Live Markdown Preview with Mermaid & KaTeX (Browser) |
+| `<leader>mp` | Neovim | Toggle Live Markdown Preview with Mermaid & KaTeX (Browser) |
 | `<leader>mt` | Neovim | Toggle in-buffer visual Markdown rendering (render-markdown) |
 | `<leader>Rs` | Neovim | Execute HTTP request under cursor (Kulala) |
 | `<leader>tt` | Neovim | Run nearest test |

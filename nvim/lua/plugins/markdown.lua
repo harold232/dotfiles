@@ -48,12 +48,6 @@ return {
         desc = "Toggle Markdown Preview (Browser / Mermaid)",
         ft = "markdown",
       },
-      {
-        "<C-S-v>",
-        "<cmd>MarkdownPreviewToggle<cr>",
-        desc = "Toggle Markdown Preview (VSCode style)",
-        ft = "markdown",
-      },
     },
     config = function()
       vim.g.mkdp_auto_close = 1
