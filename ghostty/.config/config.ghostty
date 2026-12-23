@@ -1,6 +1,6 @@
 # --- Estética & Presets (Misty Pine Rain vs Zinc Charcoal Space) ---
 # Preset Activo: Misty Pine + Lluvia Sutil
-background = #141c1a
+background = #101318
 # Preset Alternativo: Zinc Charcoal + Estrellas 3D (descomentar junto con palette=0 y astra-space.glsl)
 # background = #18181b
 background-opacity = 0.91
@@ -15,7 +15,7 @@ selection-background = #363a4f
 selection-foreground = #ffffff
 
 # Paleta Pastel Zen (100% sincronizada con Starship y baja fatiga visual)
-palette = 0=#141c1a
+palette = 0=#101318
 # palette = 0=#18181b
 palette = 1=#f2b8c6
 palette = 2=#b8e0d2
@@ -64,9 +64,9 @@ unfocused-split-opacity = 0.85
 gtk-single-instance = true
 command = /bin/zsh
 
-# --- Shader Animado Activo ---
-# Opción 1 (Activa): Lluvia sutil Misty Forest (para usar con #141c1a)
-custom-shader = ~/.config/ghostty/shaders/astra-rain.glsl
+# --- Shader Animado (Desactivado para máximo rendimiento y batería) ---
+# Opción 1: Lluvia sutil Misty Forest (para usar con #141c1a)
+# custom-shader = ~/.config/ghostty/shaders/astra-rain.glsl
 # Opción 2: Cielo estrellado 3D (para usar con #18181b)
 # custom-shader = ~/.config/ghostty/shaders/astra-space.glsl
-custom-shader-animation = true
+custom-shader-animation = false

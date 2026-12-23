@@ -183,6 +183,9 @@ c.url.searchengines = {
 # Deshabilitar barra de scroll para estética ultra-limpia
 c.scrolling.bar = 'never'
 
+# Zoom por defecto al 75%
+c.zoom.default = '75%'
+
 # ------------------------------------------------------------------------------
 # 10. Bloqueo de Publicidad y Rastreo (Adblock)
 # ------------------------------------------------------------------------------
