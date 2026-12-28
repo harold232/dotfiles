@@ -92,3 +92,38 @@ map("n", "gx", function()
   -- Fallback to default Neovim open
   vim.ui.open(cfile)
 end, { desc = "Open link or file under cursor" })
+
+-- Paste from yank register ("0) so deletes don't overwrite copied text
+map({ "n", "v" }, "<leader>p", '"0p', { desc = "Paste last yank (register 0)" })
+map("n", "<leader>P", '"0P', { desc = "Paste last yank before cursor" })
+
+-- Copy relative file path with line number (for AI agents / chats)
+map("n", "<leader>yf", function()
+  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
+  if path == "" then
+    vim.notify("Buffer has no file path", vim.log.levels.WARN)
+    return
+  end
+  local line = vim.api.nvim_win_get_cursor(0)[1]
+  local text = string.format("%s:%d", path, line)
+  vim.fn.setreg("+", text)
+  vim.fn.setreg('"', text)
+  vim.notify("Copied: " .. text)
+end, { desc = "Yank relative path with line" })
+
+-- Copy visual selection as a Markdown code block with file path
+map("x", "<leader>cc", function()
+  local start_pos = vim.fn.getpos("v")
+  local end_pos = vim.fn.getpos(".")
+  local start_line = math.min(start_pos[2], end_pos[2])
+  local end_line = math.max(start_pos[2], end_pos[2])
+  local lines = vim.api.nvim_buf_get_lines(0, start_line - 1, end_line, false)
+  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
+  if path == "" then path = "[No Name]" end
+  local ft = vim.bo.filetype or ""
+  local block = string.format("%s (L%d-L%d)\n```%s\n%s\n```", path, start_line, end_line, ft, table.concat(lines, "\n"))
+  vim.fn.setreg("+", block)
+  vim.fn.setreg('"', block)
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+  vim.notify(string.format("Copied codeblock (%s:%d-%d)", path, start_line, end_line))
+end, { desc = "Copy selection as Markdown codeblock" })

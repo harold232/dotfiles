@@ -124,99 +124,54 @@ return {
 
   -- Global fuzzy finder for files and text
   {
-    "nvim-telescope/telescope.nvim",
-    cmd = "Telescope",
-    dependencies = { "nvim-lua/plenary.nvim" },
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
     keys = {
-      { "<leader><leader>", "<cmd>Telescope find_files<cr>", desc = "Find files" },
-      { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live grep (search project text)" },
-      { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Open buffers" },
+      { "<leader><leader>", function() Snacks.picker.files() end, desc = "Find files" },
+      { "<leader>fg", function() Snacks.picker.grep() end, desc = "Live grep (search project text)" },
+      { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Open buffers" },
+      { "<leader>fd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics (Snacks)" },
+      { "<leader>gs", function() Snacks.picker.git_diff() end, desc = "Git diff hunks (Snacks)" },
+      { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
+      { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next Reference", mode = { "n", "t" } },
+      { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev Reference", mode = { "n", "t" } },
     },
     opts = function()
-      local actions = require("telescope.actions")
-      local action_state = require("telescope.actions.state")
-
       local image_extensions = { "png", "jpg", "jpeg", "gif", "webp", "bmp", "ico", "svg", "tiff", "avif" }
+      local image_set = {}
+      for _, ext in ipairs(image_extensions) do
+        image_set[ext] = true
+      end
 
-      local function open_or_system(prompt_bufnr)
-        local entry = action_state.get_selected_entry()
-        if not entry then
-          actions.select_default(prompt_bufnr)
+      local function open_or_system(picker, item, action)
+        local target = item or picker:current()
+        local path = target and Snacks.picker.util.path(target)
+        if path and image_set[vim.fn.fnamemodify(path, ":e"):lower()] then
+          picker:norm(function()
+            picker:close()
+            vim.ui.open(vim.fs.normalize(path))
+          end)
           return
         end
-        local raw_path = entry.path or entry.filename or entry.value or entry[1]
-        if raw_path then
-          local ext = vim.fn.fnamemodify(raw_path, ":e"):lower()
-          if vim.tbl_contains(image_extensions, ext) then
-            actions.close(prompt_bufnr)
-            local full_path = entry.cwd and vim.fs.normalize(vim.fs.joinpath(entry.cwd, raw_path))
-              or vim.fs.normalize(vim.fn.fnamemodify(raw_path, ":p"))
-            vim.ui.open(full_path)
-            return
-          end
-        end
-        actions.select_default(prompt_bufnr)
+        require("snacks.picker.actions").jump(picker, item, action)
       end
 
       return {
-        defaults = {
-          file_ignore_patterns = { "node_modules", ".git/", "target/", "__pycache__" },
-          mappings = {
-            i = {
-              ["<CR>"] = open_or_system,
+        indent = { enabled = true },
+        words = { enabled = true },
+        lazygit = { enabled = true },
+        picker = {
+          enabled = true,
+          sources = {
+            files = {
+              hidden = true,
+              ignored = true,
+              exclude = { ".git", "node_modules", "target", "__pycache__" },
+              confirm = open_or_system,
             },
-            n = {
-              ["<CR>"] = open_or_system,
-            },
-          },
-          preview = {
-            mime_hook = function(filepath, bufnr, opts)
-              local ext = vim.fn.fnamemodify(filepath, ":e"):lower()
-              if vim.tbl_contains(image_extensions, ext) then
-                local filename = vim.fs.basename(filepath)
-                local size_bytes = vim.fn.getfsize(filepath)
-                local size_str = size_bytes > 0 and (
-                  size_bytes > 1024 * 1024
-                      and string.format("%.2f MB", size_bytes / (1024 * 1024))
-                    or string.format("%.1f KB", size_bytes / 1024)
-                ) or "Unknown size"
-
-                local lines = {
-                  "",
-                  "  Image: " .. filename,
-                  "  Type:  " .. ext:upper(),
-                  "  Size:  " .. size_str,
-                  "",
-                  "  ───────────────────────────────────────────",
-                  "  Press <Enter> to open in system viewer",
-                  "  ───────────────────────────────────────────",
-                }
-                vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
-              else
-                require("telescope.previewers.utils").set_preview_message(
-                  bufnr,
-                  opts.winid,
-                  "Binary cannot be previewed"
-                )
-              end
-            end,
-          },
-        },
-        pickers = {
-          find_files = {
-            find_command = {
-              "rg",
-              "--files",
-              "--hidden",
-              "--no-ignore",
-              "-g",
-              "!.git/*",
-              "-g",
-              "!node_modules/*",
-              "-g",
-              "!target/*",
-              "-g",
-              "!__pycache__/*",
+            grep = {
+              exclude = { ".git", "node_modules", "target", "__pycache__" },
             },
           },
         },

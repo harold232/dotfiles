@@ -95,6 +95,13 @@ link_config "${DOTFILES_DIR}/qutebrowser/.config/qutebrowser" "${HOME}/.config/q
 chmod +x "${DOTFILES_DIR}/bin/mysql"
 link_config "${DOTFILES_DIR}/bin/mysql" "${HOME}/.local/bin/mysql"
 
+# Git & Delta
+link_config "${DOTFILES_DIR}/git/.gitconfig" "${HOME}/.gitconfig"
+link_config "${DOTFILES_DIR}/git/.config/git/delta.gitconfig" "${HOME}/.config/git/delta.gitconfig"
+
+# Herdr
+link_config "${DOTFILES_DIR}/herdr/.config/herdr/config.toml" "${HOME}/.config/herdr/config.toml"
+
 # ------------------------------------------------------------------------------
 # 4. Environment Sanity Check
 # ------------------------------------------------------------------------------
@@ -120,6 +127,11 @@ check_tool "git" "Version Control"
 check_tool "fzf" "Fuzzy Finder"
 check_tool "rg" "Ripgrep"
 check_tool "fx" "Interactive JSON Viewer"
+check_tool "delta" "Git Diff Pager"
+check_tool "gitleaks" "Secret Scanner"
+check_tool "pre-commit" "Git Hook Runner"
+check_tool "gwq" "Git Worktree Manager"
+check_tool "herdr" "Terminal Multiplexer"
 
 # ------------------------------------------------------------------------------
 # 5. Recommendations

@@ -1,0 +1,24 @@
+# Paleta Pastel Zen + Fondo Vino (sincronizada con Starship y Catppuccin)
+
+palette = 0=#1a080c
+palette = 1=#f2b8c6
+palette = 2=#b8e0d2
+palette = 3=#ead6a8
+palette = 4=#b6d0e2
+palette = 5=#cbb8e6
+palette = 6=#a8d5e5
+palette = 7=#dcdbe6
+palette = 8=#5c5a6e
+palette = 9=#f7cad4
+palette = 10=#c9eadf
+palette = 11=#f2e2bc
+palette = 12=#c7dceb
+palette = 13=#d8c9ee
+palette = 14=#bce0ed
+palette = 15=#ffffff
+
+background = #1a080c
+foreground = #ffffff
+cursor-color = #ffffff
+selection-background = #363a4f
+selection-foreground = #ffffff

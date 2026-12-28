@@ -1,40 +1,11 @@
-# --- Estética & Presets (Misty Pine Rain vs Zinc Charcoal Space) ---
-# Preset Activo: Misty Pine + Lluvia Sutil
-background = #101318
-# Preset Alternativo: Zinc Charcoal + Estrellas 3D (descomentar junto con palette=0 y astra-space.glsl)
-# background = #18181b
-background-opacity = 0.91
+# --- Estética & Temas (descomenta el tema que prefieras y recarga con Ctrl+Shift+,) ---
+theme = "Solarized Dark - Vivid"
+# theme = "Pastel Zen - Vino"
+
+background-opacity = 0.80
 background-blur = 35
-foreground = #ffffff
-cursor-color = #ffffff
 cursor-style = bar
 cursor-style-blink = false
-
-# Selección suave minimalista
-selection-background = #363a4f
-selection-foreground = #ffffff
-
-# Paleta Pastel Zen (100% sincronizada con Starship y baja fatiga visual)
-palette = 0=#101318
-# palette = 0=#18181b
-palette = 1=#f2b8c6
-palette = 2=#b8e0d2
-palette = 3=#ead6a8
-palette = 4=#b6d0e2
-palette = 5=#cbb8e6
-palette = 6=#a8d5e5
-palette = 7=#dcdbe6
-
-# Colores brillantes (palette 8 atenúa las sugerencias de Zsh)
-palette = 8=#5c5a6e
-palette = 9=#f7cad4
-palette = 10=#c9eadf
-palette = 11=#f2e2bc
-palette = 12=#c7dceb
-palette = 13=#d8c9ee
-palette = 14=#bce0ed
-palette = 15=#ffffff
-
 bold-is-bright = false
 
 # --- Interfaz de Usuario y Tipografía ---

@@ -121,8 +121,8 @@ return {
       }
 
       dashboard.section.buttons.val = {
-        dashboard.button("f", "  Find file", "<cmd>Telescope find_files<cr>"),
-        dashboard.button("g", "  Find text in project", "<cmd>Telescope live_grep<cr>"),
+        dashboard.button("f", "  Find file", "<cmd>lua Snacks.picker.files()<cr>"),
+        dashboard.button("g", "  Find text in project", "<cmd>lua Snacks.picker.grep()<cr>"),
         dashboard.button("e", "  File explorer", "<cmd>Neotree toggle<cr>"),
         dashboard.button("s", "  Restore last session", "<cmd>lua require('persistence').load({ last = true })<cr>"),
         dashboard.button("c", "  Neovim configuration", "<cmd>e ~/.config/nvim/init.lua<cr>"),
@@ -131,5 +131,38 @@ return {
 
       alpha.setup(dashboard.opts)
     end,
+  },
+
+  -- Inline CSS / Hex color highlighting
+  {
+    "brenoprata10/nvim-highlight-colors",
+    event = "BufReadPost",
+    opts = function()
+      if vim.lsp.document_color and vim.lsp.document_color.enable then
+        pcall(vim.lsp.document_color.enable, false)
+      end
+      return {
+        render = "background",
+        enable_hex = true,
+        enable_short_hex = true,
+        enable_rgb = true,
+        enable_hsl = true,
+        enable_hsl_without_function = true,
+        enable_ansi = true,
+        enable_var_usage = true,
+        enable_tailwind = false,
+      }
+    end,
+  },
+
+  -- Highlight and search TODO/FIXME/HACK/NOTE comments
+  {
+    "folke/todo-comments.nvim",
+    event = "BufReadPost",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<leader>st", function() require("todo-comments.snacks").pick() end, desc = "Search TODOs" },
+    },
+    opts = {},
   },
 }
