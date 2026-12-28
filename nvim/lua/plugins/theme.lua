@@ -30,6 +30,12 @@ return {
           sidebars = "transparent",
           floats = "transparent",
         },
+        on_highlights = function(hl, c)
+          hl["@keyword.import"] = { fg = c.violet }
+          hl["@module"] = { fg = c.yellow }
+          hl["@module.builtin"] = { fg = c.yellow }
+          hl.Include = { fg = c.violet }
+        end,
       })
       if use_solarized then
         vim.cmd.colorscheme("solarized-osaka")
