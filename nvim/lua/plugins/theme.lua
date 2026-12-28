@@ -1,7 +1,45 @@
+local function active_ghostty_theme()
+  local config_path = vim.fn.expand("~/.config/ghostty/config.ghostty")
+  local f = io.open(config_path, "r")
+  if not f then
+    return ""
+  end
+  for line in f:lines() do
+    local match = line:match('^%s*theme%s*=%s*"([^"]+)"') or line:match("^%s*theme%s*=%s*([^#%s]+)")
+    if match then
+      f:close()
+      return match
+    end
+  end
+  f:close()
+  return ""
+end
+
+local use_solarized = active_ghostty_theme():lower():find("solarized", 1, true) ~= nil
+
 return {
+  {
+    "craftzdog/solarized-osaka.nvim",
+    lazy = not use_solarized,
+    priority = 1000,
+    config = function()
+      require("solarized-osaka").setup({
+        style = "vivid",
+        transparent = true,
+        styles = {
+          sidebars = "transparent",
+          floats = "transparent",
+        },
+      })
+      if use_solarized then
+        vim.cmd.colorscheme("solarized-osaka")
+      end
+    end,
+  },
   {
     "catppuccin/nvim",
     name = "catppuccin",
+    lazy = use_solarized,
     priority = 1000,
     config = function()
       require("catppuccin").setup({
@@ -58,7 +96,9 @@ return {
           }
         end,
       })
-      vim.cmd.colorscheme("catppuccin")
+      if not use_solarized then
+        vim.cmd.colorscheme("catppuccin")
+      end
     end,
   },
 }

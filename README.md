@@ -68,7 +68,7 @@ dotfiles/
 │           ├── lsp.lua             # Mason, LSP servers, Snacks LSP references/implementations
 │           ├── markdown.lua        # image.nvim, render-markdown, markdown-preview
 │           ├── navigation.lua      # Snacks (picker/indent/words/lazygit), Neo-tree, Harpoon, Oil, ToggleTerm
-│           ├── theme.lua           # Catppuccin Mocha + Pastel Zen overrides & transparent floats
+│           ├── theme.lua           # Auto-synced theme (Solarized Osaka Vivid / Catppuccin Pastel Zen)
 │           └── ui.lua              # Bufferline, Lualine, Noice, highlight-colors, todo-comments, Alpha
 ├── qutebrowser/
 │   └── .config/
@@ -76,7 +76,7 @@ dotfiles/
 │           └── config.py           # Browser theme, forced dark mode, Adblock configuration
 ├── starship/
 │   └── .config/
-│       └── starship.toml           # Prompt layout, runtime indicators, command timers
+│       └── starship.toml           # Prompt layout with dynamic ANSI palette synced to Ghostty
 ├── zsh/
 │   └── .zshrc                      # Shared history, completions, autosuggestions, PATH
 └── install.sh                      # Cross-platform installation script (macOS and Linux)
@@ -87,8 +87,8 @@ dotfiles/
 ## Configuration Details
 
 ### Ghostty
-- **Themes:** Includes two custom themes in `ghostty/.config/themes/` (`Solarized Dark - Vivid` active by default, `Pastel Zen - Vino` commented in `config.ghostty` for one-line switching + `Ctrl + Shift + ,`).
-- **Window Layout:** Borderless (`gtk-titlebar = false`) with typography set to `JetBrainsMono Nerd Font` at `10pt` with `5%` vertical cell expansion.
+- **Themes:** Includes two custom themes in `ghostty/.config/themes/` (`Solarized Dark - Vivid` active by default, `Pastel Zen - Vino` commented in `config.ghostty` for one-line switching + `Ctrl + Shift + ,`); Starship (`[palettes.ghostty]`) and Neovim (`theme.lua`) automatically follow whichever theme is active.
+- **Window Layout:** Borderless (`gtk-titlebar = false`) with typography set to `PlemolJP Console NF` at `10pt` (`JetBrainsMono Nerd Font` commented as fallback) with `5%` vertical cell expansion.
 - **Padding & Opacity:** Calibrated to `window-padding-x = 8`, `window-padding-y = 6`, `background-opacity = 0.80`, and `background-blur = 35` for crisp readability and transparency.
 - **Shader:** `astra-space.glsl` implements a 3D perspective starfield with smooth forward motion (stars traveling towards the viewer with depth scaling and subtle radial streak), delicate pinpoint stars, and sRGB luminance masking so stars never render behind text.
 - **Split Management:**

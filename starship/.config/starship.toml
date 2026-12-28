@@ -13,7 +13,7 @@ $docker_context\
 $cmd_duration\
 $character"""
 add_newline = false
-palette = 'pastel_calm'
+palette = 'ghostty'
 
 # --- Usuario / Host (solo por SSH, muy discreto) ---
 [username]
@@ -95,7 +95,17 @@ format = '[$duration ]($style)'
 success_symbol = '[→](fg:mint)'
 error_symbol = '[→](fg:pink)'
 
-# --- Paleta pastel suave (baja saturación / estilo zen) ---
+# --- Paleta dinámica sincronizada con el tema activo de Ghostty ---
+[palettes.ghostty]
+pink = 'red'            # palette 1
+mint = 'green'          # palette 2
+yellow = 'yellow'       # palette 3
+blue = 'blue'           # palette 4
+purple = 'purple'       # palette 5
+cyan = 'cyan'           # palette 6
+muted = 'bright-black'  # palette 8
+
+# --- Paleta pastel fija (respaldo) ---
 [palettes.pastel_calm]
 pink = '#f2b8c6'
 mint = '#b8e0d2'

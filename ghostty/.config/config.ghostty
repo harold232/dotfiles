@@ -11,7 +11,8 @@ bold-is-bright = false
 # --- Interfaz de Usuario y Tipografía ---
 window-theme = dark
 gtk-titlebar = false
-font-family = "JetBrainsMono Nerd Font"
+font-family = "PlemolJP Console NF"
+# font-family = "JetBrainsMono Nerd Font"
 font-size = 10
 adjust-cell-height = 5%
 window-padding-x = 8
